@@ -43,8 +43,8 @@
   #loader .box{position:relative;display:flex;flex-direction:column;align-items:center;gap:10px;animation:ljit 2.2s steps(1) infinite}
   #loader .word{position:relative;font-size:26px;font-weight:800;letter-spacing:.02em;animation:lflick 1.7s steps(1) infinite}
   #loader .word::before,#loader .word::after{content:attr(data-t);position:absolute;inset:0;pointer-events:none;mix-blend-mode:screen}
-  #loader .word::before{color:#ff2a4f;animation:lsliceA .9s steps(1) infinite;opacity:.85}
-  #loader .word::after{color:#22e6ff;animation:lsliceB 1.15s steps(1) infinite;opacity:.85}
+  #loader .word::before{color:#a3a9ae;animation:lsliceA .9s steps(1) infinite;opacity:.7}   /* v2.2: soft grey (was red) */
+  #loader .word::after{color:#e9eef2;animation:lsliceB 1.15s steps(1) infinite;opacity:.7}   /* v2.2: off-white (was cyan) */
   #loader .log{height:16px;font-size:11px;color:var(--dim);white-space:nowrap;animation:lflick 2.3s steps(1) infinite reverse}
   .pill{position:relative;width:150px;height:12px;border:2px solid var(--fg);border-radius:99px;padding:2px;box-shadow:0 0 8px rgba(220,235,255,.35),-2px 0 0 rgba(255,42,79,.35),2px 0 0 rgba(34,230,255,.35);animation:ljit 1.3s steps(1) infinite reverse}
   .pill i{display:block;height:100%;width:6px;min-width:6px;border-radius:99px;background:var(--fg);transition:width .25s}
@@ -188,13 +188,6 @@
   @keyframes eq{0%,100%{height:3px}50%{height:11px}}
   #menu .quick b{font-weight:800;color:var(--fg)}
 
-  /* 유준영 seal */
-  .seal{width:64px;height:64px;opacity:0;pointer-events:none}
-  .seal svg{width:100%;height:100%;display:block;overflow:visible}
-  .seal.stamped{animation:stamp .55s cubic-bezier(.2,1.4,.3,1) forwards}
-  @keyframes stamp{0%{opacity:0;transform:scale(2) rotate(-12deg);filter:blur(3px)}55%{opacity:1;transform:scale(.93) rotate(-3deg);filter:blur(0)}100%{opacity:.94;transform:scale(1) rotate(-4deg);filter:blur(0)}}
-  #seal{position:fixed;right:var(--gutter);bottom:46px;z-index:31;width:58px;height:58px;transition:visibility 0s}
-  body.menu-open #seal,body.page-open #seal{visibility:hidden}
 
   /* overlay pages */
   #page{position:fixed;inset:0;z-index:38;background:rgba(5,5,5,.94);opacity:0;transition:opacity .35s}
@@ -217,7 +210,6 @@
   .pg-head.solo{grid-template-columns:1fr}
   .pg-portrait{position:relative;aspect-ratio:1;border:2px solid rgba(233,238,242,.45);box-shadow:0 0 22px rgba(220,235,255,.12)}
   .pg-portrait canvas{width:100%;height:100%;display:block;cursor:crosshair}
-  .pg-portrait .pg-seal{position:absolute;right:-20px;bottom:-20px;width:76px;height:76px}
   .pg-kicker{color:var(--dim);font-size:12px;margin:0 0 14px;display:flex;align-items:center;gap:8px}
   .pg-title{font-size:clamp(34px,6.2vw,80px);font-weight:900;line-height:.92;margin:0 0 20px;display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px}
   .pg-lede{font-size:clamp(15px,1.55vw,19px);line-height:1.45;font-weight:800;margin:0 0 16px;max-width:660px}
@@ -247,7 +239,6 @@
   .lang{border:2px solid rgba(233,238,242,.3);padding:18px;display:flex;flex-direction:column;align-items:flex-start;gap:8px}
   .lang small{color:var(--dim)}
   .pg-end{display:flex;flex-direction:column;align-items:center;gap:18px;padding:16px 0 30px;text-align:center}
-  .pg-end .seal{width:88px;height:88px}
   .pg-end p{margin:0;font-weight:800}
   .pg-cta{padding:10px 16px;border:2px solid var(--fg);font-weight:800;background:#050505;box-shadow:0 0 12px rgba(220,235,255,.2)}
   .pg-cta:hover,.pg-cta:focus-visible{background:var(--fg);color:#050505;outline:none}
@@ -281,7 +272,6 @@
   .dn.day{background:#f3c56b;box-shadow:0 0 5px rgba(243,197,107,.8)}
   .dn.night{border:1.5px solid currentColor;opacity:.75}
   .ct-reply{margin:0;font-weight:800}
-  .ct-side .seal{width:72px;height:72px;margin-top:18px}
   @media (max-width:860px){
     .pg-head{grid-template-columns:1fr}
     .pg-portrait{max-width:320px}
@@ -292,15 +282,13 @@
   @media (max-width:900px){ #top .pages .ko-dots,#sndBtn>span{display:none} #top .pages{gap:12px} }
   @media (max-width:520px){ #top #status,#top #sndBtn{display:none} #top .pages{gap:14px} }
   @media (max-width:640px){
-    #top .soc{display:none}
+    /* v2.3: the three link icons stay visible next to MENU on phones */
     #page .pg-scroll{padding:84px 22px 70px}
     #page .edge{display:none}
     #pgClose{top:auto;bottom:16px;right:16px}
-    #seal{bottom:40px;width:46px;height:46px}
   }
   @media (prefers-reduced-motion: reduce){
-    #page.flash .pg-scroll,#page .pg-fx,.seal.stamped{animation:none}
-    .seal.stamped{opacity:.94;transform:rotate(-4deg)}
+    #page.flash .pg-scroll,#page .pg-fx{animation:none}
     .ink::after{transition:none}
   }
 #chanRoot #view{position:fixed;inset:0;z-index:10;overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:rgba(233,238,242,.3) transparent}
@@ -641,8 +629,8 @@ body.chan-open #chanRoot #view{display:block}
 #chanRoot #drawer{z-index:38}
 #chanRoot #term{z-index:70}
 /* the show steps back while a file is open */
-body.chan-open #hud,body.chan-open #seal,body.chan-open #geo,body.chan-open #back{opacity:0!important;pointer-events:none!important}
-#hud,#seal,#geo{transition:opacity .4s}
+body.chan-open #hud,body.chan-open #geo,body.chan-open #back{opacity:0!important;pointer-events:none!important}
+#hud,#geo{transition:opacity .4s}
 body.chan-open #top{background:linear-gradient(#030405 0%,rgba(3,4,5,.88) 70%,rgba(3,4,5,0))}
 /* bar on top of every file */
 #chanRoot .chbar{position:sticky;top:0;z-index:3;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;
@@ -674,14 +662,14 @@ body.lit #top .dd-menu{color:var(--fg)}
 #menu>div{display:grid;grid-template-columns:1fr 1fr;gap:10px 40px;align-items:start}
 #menu>div>.mshow{grid-column:1;grid-row:1}
 #menu>div>ol{grid-column:1;grid-row:2}
-#menu .mpages{grid-column:2;grid-row:1 / span 2}
+#menu .mpages{grid-column:1;grid-row:1}   /* v2.1: only the files column */
 #menu .mh{margin:0 0 6px;padding:0 14px;color:var(--dim);font-size:11px}
 #menu .mh span{opacity:.7}
 #menu .mpages ol{padding:0 8px}
 #menu .mpages ol li{opacity:1}
 #menu .mpages a{display:flex;justify-content:space-between;padding:3px 6px;font-size:15px;font-weight:700}
 #menu .mpages a:hover,#menu .mpages a:focus-visible,#menu .mpages a.cur{background:var(--fg);color:#050505;outline:none}
-#menu .quick{grid-column:1 / -1;grid-row:3}
+#menu .quick{grid-column:1 / -1;grid-row:2}
 @media (max-width:760px){#menu>div{grid-template-columns:1fr}#menu>div>*{grid-column:1!important;grid-row:auto!important}#menu .mpages a,#menu ol button{font-size:13px}#menu{overflow-y:auto}}
 /* HUD: open the file for this screen */
 #fileBtn{display:none;pointer-events:auto;align-items:center;gap:8px;padding:5px 9px;border:1px solid currentColor;font-size:11px;font-weight:800;color:var(--fg);background:rgba(5,5,5,.55);box-shadow:0 0 10px rgba(220,235,255,.18)}
@@ -1114,7 +1102,7 @@ body.menu-open #lsmap,body.chan-open #lsmap{pointer-events:none}
 <main class="sr" id="sr"></main>
 <div id="nogl">JUNYOUNG YU<br>this site needs webgl.<br><a href="mailto:junyoungyu@connect.hku.hk">junyoungyu@connect.hku.hk</a></div>
 
-<div id="loader"><div class="box"><div class="word glow" id="lword" data-t="LOADING">LOADING</div><div class="pill"><i id="bar"></i></div><div class="log" id="blog">&gt; power on_</div></div><i class="tear" id="ltear"></i></div>
+<div id="loader"><div class="box"><div class="word glow" id="lword" data-t="LOADING WEBSITE">LOADING WEBSITE</div><div class="pill"><i id="bar"></i></div><div class="log" id="blog">&gt; from 0 to 1_</div></div><i class="tear" id="ltear"></i></div>
 
 <header id="top">
   <div class="l">
@@ -1135,7 +1123,6 @@ body.menu-open #lsmap,body.chan-open #lsmap{pointer-events:none}
 
 <nav id="menu" aria-hidden="true">
   <div>
-    <ol id="mlist"></ol>
     <ul class="quick" id="quick">
       <li><button type="button" data-go="last"><span>&gt;</span>contact</button></li>
       <li><a href="https://www.linkedin.com/in/junyoungyu07" target="_blank" rel="noopener"><span>&gt;</span>[linkedin]</a></li>
@@ -1178,7 +1165,6 @@ body.menu-open #lsmap,body.chan-open #lsmap{pointer-events:none}
   <div class="pg-fx"></div>
   <button type="button" id="pgClose">close – x</button>
 </div>
-<div id="seal" class="seal" aria-hidden="true"></div>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="inkEdge"><feTurbulence type="fractalNoise" baseFrequency=".09" numOctaves="2" seed="4"/><feDisplacementMap in="SourceGraphic" scale="5"/></filter></svg>
 
 
@@ -1201,8 +1187,8 @@ body.menu-open #lsmap,body.chan-open #lsmap{pointer-events:none}
   </div>
 </div>
 
-<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous"></script>
+<script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js" crossorigin="anonymous"></script>
 <script type="importmap">
 { "imports": { "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js" } }
 </script>
@@ -1618,7 +1604,7 @@ const LIT = { value: 0 };
 /* ==================================================================
  *  Canvas helpers
  * ================================================================== */
-const setFont = (ctx, w, px) => { ctx.font = `${w} ${px}px Doto, ui-monospace, monospace`; };
+const setFont = (ctx, w, px) => { ctx.font = `${w} ${px * ((ctx.canvas && ctx.canvas._fk) || 1)}px Doto, ui-monospace, monospace`; };   // v2.3: _fk = phone text scale
 function wrap(ctx, text, maxW) {
   const words = text.split(' '), lines = []; let line = '';
   for (const w of words) {
@@ -1724,9 +1710,10 @@ function gridUnder(s, shapes, u, alpha = .14) {
 
 /* text that decrypts into place when a screen comes into view */
 const GLYPHS = '#%&@$*+=<>/?!01XZ';
+const TSPD = 2;   // v2.3: text animations run twice as fast
 function dec(str, s, delay = 0, offset = 0) {
-  if (reduced || !s) return str;
-  const now = performance.now(), t = (now - s.revealAt) / 1000 - delay;
+  if (reduced || !s || delay <= .1) return str;   // v2.3: headings (delay ≤ .1) appear at once
+  const now = performance.now(), t = (now - s.revealAt) / 1000 * TSPD - delay;
   if (!(t > 0)) return str.replace(/[^ ]/g, ' ');
   const head = t * 48 - offset;
   if (head >= str.length + 8) return str;
@@ -1777,7 +1764,7 @@ behindGlass(screens[PASSION], 6);
 function unitFor(cv) { const portrait = cv.height > cv.width; return { portrait, u: cv.width / (portrait ? 820 : 1600) }; }
 function margins(cv, u, portrait) {
   const ox = cv.width * (1 - 1 / OVERSCAN) / 2, oy = cv.height * (1 - 1 / OVERSCAN) / 2;
-  return { mx: ox + (portrait ? 26 : 46) * u, my: oy + (portrait ? 70 : 74) * u, ox, oy };
+  return { mx: ox + (portrait ? 46 : 46) * u, my: oy + (portrait ? 70 : 74) * u, ox, oy };   // v2.3: phones 26 → 46
 }
 function clearPanel(s) { const { ctx, canvas: cv } = s; ctx.setTransform(1, 0, 0, 1, 0, 0); glowOff(ctx); ctx.clearRect(0, 0, cv.width, cv.height); }
 // canvas px on a screen → that screen's local 3D units
@@ -2039,8 +2026,11 @@ const voxFrag = /* glsl */`
     float vis = step(abs(vPlane.y - .5) * 2., max(open, .006)) * step(abs(vPlane.x - .5) * 2., hl);
     if (vis < .5 || (vFly > .97 && uFlyOut > .5)) discard;
     c = mix(vec3(1.5), c, smoothstep(0., .3, open));
-    vec3 hot = vCh < .45 ? vec3(1., .165, .31) * 1.75 : vCh < .9 ? vec3(.133, .902, 1.) * 1.75 : vec3(.914, .933, .949) * 1.9;   // v1.7: site palette
-    c = mix(c, mix(hot, vec3(.914, .933, .949) * 2.4, smoothstep(.62, 1., vEdge)), smoothstep(0., .45, vEdge));
+    // v2.1: loading edge in skin / ash tones (matches the burn) instead of red / cyan
+    float lum = dot(c, vec3(.3, .59, .11));
+    vec3 ash = mix(vec3(lum), c, .35), skin = vec3(.84, .67, .60), ow = vec3(.914, .933, .949);
+    vec3 hot = vCh < .45 ? mix(c, skin, .6) * 1.3 : vCh < .9 ? mix(ash, ow, .35) * 1.25 : ow * 1.15;
+    c = mix(c, mix(hot, ow * 1.45, smoothstep(.62, 1., vEdge)), smoothstep(0., .45, vEdge));
     gl_FragColor = uMask > .5 ? vec4(1.) : vec4(c * uDim, 1.);   // v1.7: v12 look; mask pass draws white
   }`;
 
@@ -2063,6 +2053,13 @@ function voxDepth(img) {
   }
   for (let k = 0; k < D.length; k++) D[k] /= mx;
   return D;
+}
+function fillVoxGlobe() {   // v2.2: the globe can arrive after the face was built
+  const gp = GL.dotPos; if (!VOX.mesh || !gp) return;
+  const gn = gp.length / 3, at = VOX.mesh.geometry.getAttribute('aGlobe'), a = at.array, rand = rng(4243);
+  for (let c = 0; c < VOX.count; c++) { const g = (rand() * gn) | 0; a[c * 3] = gp[g * 3]; a[c * 3 + 1] = gp[g * 3 + 1]; a[c * 3 + 2] = gp[g * 3 + 2]; }
+  at.needsUpdate = true;
+  VOX.uni.uFlyFrac.value = Math.min(1, gn * 1.15 / VOX.count);
 }
 function buildVoxels(s) {
   const L = s.L, cw = s.canvas.width;
@@ -2300,7 +2297,7 @@ function drawName(ctx, cx, cy, now, revealAt) {
   const dot = (X, Y, a, k) => {
     // each dot lights at its own moment over ~2.6 s, flickering before it holds
     if (!reduced) {
-      const at = .25 + ghash(k * 1.7) * 2.3;
+      const at = .15 + ghash(k * 1.7) * 1.15;   // v2.3: name lights in ~1.3 s (was ~2.6 s)
       if (on < at - .45) return;
       if (on < at) { if (ghash(k + Math.floor(now / 55)) < .55) return; a *= .6; }
     }
@@ -2423,7 +2420,7 @@ function drawHeroText(s) {
   ctx.fillStyle = '#e9eef2'; glowOn(ctx, ps * .4, .5);
   ctx.fillText(dec(CONTENT.rolePrefix, s, .3), L.colL, L.preY);
   glowOff(ctx);
-  const pt = (now - s.revealAt) / 1000 - .3;
+  const pt = (now - s.revealAt) / 1000 * TSPD - .3;
   if (pt > .4 || reduced) {
     ctx.globalAlpha = clamp((pt - .4) / .3);
     const b = drawRoleWord(ctx, L.colL, L.wordY, ROLE.scale, now);
@@ -2434,8 +2431,8 @@ function drawHeroText(s) {
   // tagline (binary decode) on the right → held scroll: shake, strike through, "AND WHY STOP AT 1?"
   const gs = L.tagSize, t = (now - HT.start) / 1000;
   setFont(ctx, 800, gs); ctx.textAlign = 'right';
-  const bd = binDecode(CONTENT.tagline, t);
-  const g = HT.gate ? (now - HT.gateT) / 1000 : 0;
+  const bd = binDecode(CONTENT.tagline, t * TSPD);
+  const g = HT.gate ? (now - HT.gateT) / 1000 * TSPD : 0;
   const shake = HT.gate === 1 && !reduced && g >= 0 && g < 1 ? Math.sin(g * 70) * 5 * u * (1 - g) : 0;
   const struck = HT.gate ? clamp((g - 1) / .45) : 0;
   const lines = L.tagLines, R = L.colR + shake;
@@ -2485,18 +2482,19 @@ function drawHeroText(s) {
 // a forward scroll from the hero is held once: wait, cross out the line, then ask the question
 function heroHold(fwd) {
   if (!fwd || HT.gate === 2 || !S.started || Math.round(S.target) !== HERO || S.cur > .3) return false;
-  if (HT.gate === 0) {
-    const now = performance.now();
-    // v1.3: the tagline decode is never skipped: the shake starts once it has finished,
-    // and the scroll is released 2 s after "AND WHY STOP AT 1?" has fully typed
-    const decodeEnd = HT.start === Infinity ? now + 2000 : HT.start + (.2 + (CONTENT.tagline.length - 1) * .035 + .45 + .4) * 1000;
-    HT.gate = 1; HT.gateT = Math.max(now, decodeEnd);
-    const wait = HT.gateT - now;
-    setTimeout(() => kick(.25), wait);
-    const typed = 1.55 + CONTENT.tagline2.length / 22;
-    setTimeout(() => { HT.gate = 2; }, reduced ? 300 : wait + (typed + 2) * 1000);
-  }
+  if (HT.gate === 0) heroGate();
   return true;
+}
+// v2.3: the strike-through and "AND WHY STOP AT 1?" now follow the tagline on their own (no scroll needed)
+function heroDecodeEnd() { return HT.start === Infinity ? Infinity : HT.start + (.2 + (CONTENT.tagline.length - 1) * .035 + .45 + .4) / TSPD * 1000; }
+function heroGate() {
+  if (HT.gate !== 0) return;
+  const now = performance.now();
+  HT.gate = 1; HT.gateT = Math.max(now, Math.min(heroDecodeEnd(), now + 2000));
+  const wait = HT.gateT - now;
+  setTimeout(() => kick(.25), wait);
+  const typed = (1.55 + CONTENT.tagline2.length / 22) / TSPD;
+  setTimeout(() => { HT.gate = 2; }, reduced ? 300 : wait + (typed + .6) * 1000);
 }
 
 function layoutHero(s) {
@@ -2515,7 +2513,7 @@ function layoutHero(s) {
     // stack (offsets from the name's centre line)
     const oPre = 104 * u, oWord = oPre + 28 * u, oTag = oWord + 140 * u, oEnd = oTag + L.tagLines.length * L.tagLH + L.tag2Gap + (L.tag2Lines.length - 1) * L.tag2LH + 10 * u;
     const top = oy + 120 * u + L.nameSize * .5;
-    L.S = Math.min(cw * 1.04, ch - oy - (top + oEnd + 20 * u));
+    L.S = Math.min(cw * 1.4, ch - oy - (top + oEnd + 20 * u));   // v2.3: face can grow (was cw * 1.04) so it rises up to the text
     const faceTop = ch - oy - L.S;
     L.ty = top + Math.max(0, (faceTop - 20 * u - top - oEnd) / 2);
     L.preY = L.ty + oPre; L.wordY = L.ty + oWord; L.tagY = L.ty + oTag;
@@ -3052,7 +3050,7 @@ function stopAngles(k) { return { spin: -STOPS[k].lng * DEG, tilt: STOPS[k].lat 
 function startFlight(from, to) {
   const a = geoUnit(STOPS[from].lat, STOPS[from].lng), b = geoUnit(STOPS[to].lat, STOPS[to].lng);
   const sweep = Math.acos(clamp(a.dot(b), -1, 1));
-  GL.fly = { a, b, sweep, lift: liftFor(sweep), t0: performance.now(), dur: clamp(1.7 + sweep * 2.4, 2.1, 3.4) * 1000, to, landed: false };
+  GL.fly = { a, b, sweep, lift: liftFor(sweep), t0: performance.now(), dur: clamp(.9 + sweep * 1.2, 1.1, 1.8) * 1000, to, landed: false };
 }
 function rollYears(i, now = performance.now()) { const r = NAR.yr[i]; if (!r) return; r.t0 = now; r.shown = true; screens[JOURNEY].dirty = true; }
 function pingPlace(k) { if (!GL.pingAttr) return; GL.pingAttr.array[k] = SH.uTime.value; GL.pingAttr.needsUpdate = true; }
@@ -3078,12 +3076,12 @@ function narTime(now) {
   const s = screens[JOURNEY];
   if (reduced) return 1e4;
   if (s.revealAt === Infinity) return -1;
-  return ((now - s.revealAt) / 1000 - .8) * (NAR.replay ? 7 : 1);
+  return ((now - s.revealAt) / 1000 - .15) * (NAR.replay ? 7 : 1);
 }
 function buildNarrative() {
   const J = CONTENT.journey;
   const intro = J.intro.toUpperCase(), goal = J.goal.toUpperCase();
-  const CPS = 50, PAUSE = [.5, 2.2, 2.2, 1, 1, 1];
+  const CPS = 240, PAUSE = [.12, .45, .45, .2, .2, .2];   // v2.3: was 50 cps, pauses .5 / 2.2 / 1 (whole slide ~3 s, was ~9 s)
   const kw = []; let from = 0;
   PLACES.forEach((p, k) => { const i = intro.indexOf(p.word.toUpperCase(), from); if (i < 0) return; kw.push({ a: i, b: i + p.word.length, k }); from = i + p.word.length; });
   const tc = new Float32Array(intro.length), kwMask = new Int8Array(intro.length).fill(-1), kwT = {}, ev = [];
@@ -3091,14 +3089,14 @@ function buildNarrative() {
   let t = 0, q = 0;
   for (let i = 0; i < intro.length; i++) {
     tc[i] = t; t += 1 / CPS;
-    if (q < kw.length && i === kw[q].b - 1) { ev.push({ t, k: kw[q].k }); kwT[kw[q].k] = t; t += PAUSE[kw[q].k] ?? .9; q++; }
+    if (q < kw.length && i === kw[q].b - 1) { ev.push({ t, k: kw[q].k }); kwT[kw[q].k] = t; t += PAUSE[kw[q].k] ?? .2; q++; }
   }
-  const punchAt = t + .45, goalAt = punchAt + 1.4;
+  const punchAt = t + .12, goalAt = punchAt + .35;
   const gm = new Uint8Array(goal.length);
   J.goalMarks.forEach(m => { const i = goal.indexOf(m.toUpperCase()); if (i >= 0) gm.fill(1, i, i + m.length); });
   const gt = new Float32Array(goal.length); let wi = 0;
-  for (let i = 0; i < goal.length; i++) { gt[i] = goalAt + wi * .09; if (goal[i] === ' ') wi++; }
-  Object.assign(NAR, { intro, goal, punch: J.punch.toUpperCase(), tc, kwMask, kwT, ev, introEnd: t, punchAt, goalAt, gm, gt, end: goalAt + wi * .09 + .6, built: true });
+  for (let i = 0; i < goal.length; i++) { gt[i] = goalAt + wi * .022; if (goal[i] === ' ') wi++; }
+  Object.assign(NAR, { intro, goal, punch: J.punch.toUpperCase(), tc, kwMask, kwT, ev, introEnd: t, punchAt, goalAt, gm, gt, end: goalAt + wi * .022 + .6, built: true });
 }
 // wrap that also returns where each line starts in the original string
 function wrapIdx(ctx, text, maxW) {
@@ -3161,7 +3159,10 @@ function drawJourney(s) {
   const bs = (portrait ? 18 : 18.5) * u, blh = bs * 1.6;
   setFont(ctx, 700, bs); ctx.textAlign = 'left';
   const iL = wrapIdx(ctx, N_.intro, colW);
-  let y = hb.y + hb.h + (portrait ? 30 : 40) * u;
+  // v2.3 (phones): the globe sits right under the title, big; the words follow below it
+  let PG = null;
+  if (portrait) { const r = cw * .4; PG = { x: cw * .5, y: hb.y + hb.h + 36 * u + r, r }; }
+  let y = PG ? PG.y + PG.r + 56 * u + bs : hb.y + hb.h + 40 * u;
   const bodyTop = y - bs;
   let hi = N_.intro.length; for (let i = 0; i < N_.intro.length; i++) if (N_.tc[i] > tn) { hi = i; break; }
   let caret = null;
@@ -3206,7 +3207,9 @@ function drawJourney(s) {
   // 3) the goal: larger, word by word; key phrases get a glitch highlight
   const gs = (portrait ? 21 : 22) * u, glh = gs * 1.42;
   setFont(ctx, 800, gs);
-  const gL = wrapIdx(ctx, N_.goal, colW);
+  // v2.3 (phones): only the first sentence ("…markets and AI."); the rest stays on computers
+  const gCut = portrait ? N_.goal.indexOf('. ') + 1 : 0;
+  const gL = wrapIdx(ctx, gCut > 0 ? N_.goal.slice(0, gCut) : N_.goal, colW);
   const burst = (now % 2600) < 240;
   gL.forEach((ln, li) => {
     const yy = y + gs + li * glh;
@@ -3243,11 +3246,12 @@ function drawJourney(s) {
 
   // 4) the stops, with the years each one rolls in when the plane lands (hover to replay)
   const ls = (portrait ? 18 : 17) * u, lh = ls * 2.05;
-  y += (portrait ? 44 : 52) * u;
+  NAR.rows = [];
+  if (!portrait) {   // v2.3: phones skip the years list (Seoul / Shanghai / Hong Kong with years)
+  y += 52 * u;
   const listTop = y - ls;
   setFont(ctx, 800, ls);
   const nameW = Math.max(...STOPS.map((c, i) => ctx.measureText(`${String(i + 1).padStart(2, '0')}  ${c.city}`).width));
-  NAR.rows = [];
   STOPS.forEach((c, i) => {
     setFont(ctx, 800, ls);
     const txt = dec(`${String(i + 1).padStart(2, '0')}  ${c.city}`, s, .55 + i * .12);
@@ -3275,8 +3279,9 @@ function drawJourney(s) {
     y += lh;
   });
   shapes.push(pad({ x: mx, y: listTop, w: nameW + 230 * u, h: y - listTop - lh * .4 }, 14 * u));
+  }
   const G = s.L.globe = portrait
-    ? { x: cw * .5, y: Math.max(y + cw * .3, ch * .78), r: cw * .3 }
+    ? PG
     : { x: cw * .71, y: ch * .53, r: Math.min(ch * .35, cw * .235) };
   shapes.push({ c: true, x: G.x, y: G.y, r: G.r * 1.02 });
   gridUnder(s, shapes, u);
@@ -3336,7 +3341,7 @@ EDU_T.quoteAt = EDU_T.rankAt + .35;
 EDU_T.quoteEnd = EDU_T.quoteAt + CONTENT.education.quote.length / EDU_T.cps;
 EDU_T.byAt = EDU_T.quoteEnd + .15;
 EDU_T.lineAt = EDU_T.quoteEnd + .55;
-const eduTime = (s, now) => reduced ? 99 : (now - s.revealAt) / 1000;
+const eduTime = (s, now) => reduced ? 99 : (now - s.revealAt) / 1000 * TSPD;
 // logos: knock out the white / checkerboard background, then recolour into one muted shade
 function tintLogo(im, hex) {
   const W = im.naturalWidth, H = im.naturalHeight, c = document.createElement('canvas'); c.width = W; c.height = H;
@@ -3399,7 +3404,7 @@ function drawEducation(s) {
 
   // ---- the quote + commitment line (landscape: left column, portrait: on top) ----
   const qW = portrait ? cw - 2 * mx : cw * .3;
-  const qs = (portrait ? 25 : 29) * u, qlh = qs * 1.34, bs = small, ls = (portrait ? 19 : 20) * u, llh = ls * 1.45;
+  const qs = (portrait ? 25 : 29) * u, qlh = qs * 1.34 * (cv._fk || 1), bs = small, ls = (portrait ? 19 : 20) * u, llh = ls * 1.45 * (cv._fk || 1);
   setFont(ctx, 800, qs); const qL = wrapIdx(ctx, E.quote, qW);
   setFont(ctx, 800, ls); const lL = wrap(ctx, E.line, qW);
   const qH = qL.length * qlh + bs * 2.6 + 34 * u + lL.length * llh;
@@ -3448,18 +3453,23 @@ function drawEducation(s) {
 
   // ---- the list: name, then (what it is), (ranking), dates — each row as tall as its lines ----
   const listX = portrait ? mx : mx + qW + 80 * u, listR = cw - mx;
-  const avail = listBot - listTop, B0 = (portrait ? 92 : 84) * u;
+  const avail = listBot - listTop, B0 = (portrait ? 62 : 84) * u;   // v2.3: smaller logos on phones (was 92)
+  const FKe = cv._fk || 1;   // phone text scale (setFont multiplies by it); spacing follows it here
   let ns = (portrait ? 30 : 36) * u;
   setFont(ctx, 800, ns);
-  rows.forEach(r => { const room = listR - (listX + B0 + 26 * u), w = ctx.measureText(r.name).width; if (w > room) { ns *= room / w; setFont(ctx, 800, ns); } });
-  const ss = Math.max(12 * u, Math.min(ns * .46, 16 * u));
+  // v2.3 (phones): long names wrap onto two lines instead of shrinking every name
+  const room = listR - (listX + B0 + 26 * u);
+  if (!portrait) rows.forEach(r => { const w = ctx.measureText(r.name).width; if (w > room) { ns *= room / w; setFont(ctx, 800, ns); } });
+  const nameL = rows.map(r => portrait ? wrap(ctx, r.name, room) : [r.name]);
+  const NLH = ns * 1.08 * FKe;
+  const ss = portrait ? 17 * u : Math.max(12 * u, Math.min(ns * .46, 16 * u));   // v2.3: phone details bigger
   const extra = rows.map(r => (r.sub ? 1 : 0) + (r.rank ? 1 : 0) + (r.dates ? 1 : 0));
   // every row is at least tall enough for a full-size logo; rows with more lines get more room
-  let LG = ss * 1.55, Hmin = B0 * .9 + 10 * u;
-  const need = () => extra.map(k => Math.max(Hmin, ns * .74 + k * LG + 22 * u));
+  let LG = ss * 1.55 * FKe, Hmin = B0 * .9 + 10 * u;
+  const need = () => extra.map((k, i) => Math.max(Hmin, ns * .74 * FKe + (nameL[i].length - 1) * NLH + k * LG + (portrait ? 16 : 22) * u));
   let rhs = need(), tot = rhs.reduce((a2, b2) => a2 + b2, 0);
   for (let it = 0; tot > avail && it < 40; it++) {   // too tall: tighten the line gap first, then the minimum
-    if (LG > ss * 1.28) LG *= .97; else Hmin *= .97;
+    if (LG > ss * 1.28 * FKe) LG *= .97; else Hmin *= .97;
     rhs = need(); tot = rhs.reduce((a2, b2) => a2 + b2, 0);
   }
   rhs = rhs.map(h => h + (avail - tot) / n);            // share out what is left
@@ -3489,12 +3499,15 @@ function drawEducation(s) {
       drawSliced(ctx, lg, listX + (B - w) / 2, cy - h / 2, w, h, hit + (hov && (now % 900) < 120 ? .6 : 0), u);
     }
     // name
-    const bh = ns * .74 + extra[i] * LG;
-    let ly = cy - bh / 2 + ns * .74;
+    const bh = ns * .74 * FKe + (nameL[i].length - 1) * NLH + extra[i] * LG;
+    let ly = cy - bh / 2 + ns * .74 * FKe;
     setFont(ctx, 800, ns); ctx.textAlign = 'left';
-    const nm = a < EDU_T.slam + .18 && !reduced ? scramble(r.name, now) : r.name;
-    rgbGhost(ctx, nm, textX, ly, hit * 1.2 + (hov ? .3 : 0), u);
-    ctx.fillStyle = '#f6f9fb'; glowOn(ctx, ns * .35, .45 + .4 * hit); ctx.fillText(nm, textX, ly); glowOff(ctx);
+    nameL[i].forEach((ln, k) => {
+      if (k) ly += NLH;
+      const nm = a < EDU_T.slam + .18 && !reduced ? scramble(ln, now) : ln;
+      rgbGhost(ctx, nm, textX, ly, hit * 1.2 + (hov ? .3 : 0), u);
+      ctx.fillStyle = '#f6f9fb'; glowOn(ctx, ns * .35, .45 + .4 * hit); ctx.fillText(nm, textX, ly); glowOff(ctx);
+    });
     // what it is
     if (r.sub) {
       ly += LG; setFont(ctx, 700, ss); ctx.fillStyle = hov ? 'rgba(233,238,242,.85)' : 'rgba(233,238,242,.6)';
@@ -3515,7 +3528,7 @@ function drawEducation(s) {
           ctx.globalCompositeOperation = 'source-over';
         }
         ctx.fillStyle = '#eef3f7'; glowOn(ctx, rs * .5, .55); ctx.fillRect(bx, by, bw * grow, bhh); glowOff(ctx);
-        drawYears(ctx, r.rank, textX, ly, rs, { t0: s.revealAt + EDU_T.rankAt * 1000 }, now, '#050505');
+        drawYears(ctx, r.rank, textX, ly, rs, { t0: s.revealAt + EDU_T.rankAt / TSPD * 1000 }, now, '#050505');
         const nx = bx + bw + 10 * u;
         setFont(ctx, 800, ss);
         const cwd = ctx.measureText(r.rankNote).width, grow3 = smooth(.1, .45, ra);
@@ -4112,7 +4125,7 @@ function stepPassion(dt, now) {
  *  program. Eject sends it back to the rack.
  * ================================================================== */
 const EXP = { loaded: -1, fly: null, queue: -1, drag: null, loadAt: -1e9, autoFor: -1, L: null };
-const EXP_T = { fly: .45, read: .55, cps: 95 };
+const EXP_T = { fly: .45, read: .3, cps: 190 };   // v2.3: was read .55, 95 cps
 function expLines(ctx, d, w, u, portrait) {
   // what gets typed out on the readout once a disk loads
   const out = [], f = portrait ? .95 : 1, sz = { t: 28 * u * f, b: 17 * u * f, m: 16 * u * f };
@@ -4987,8 +5000,10 @@ function layout() {
   let cw = Math.round(Math.min(2048, S.W * DPR * OVERSCAN)), ch = Math.round(cw / aspect);
   if (ch > 2400) { ch = 2400; cw = Math.round(ch * aspect); }
   layoutHelix();
+  const FK = ch > cw ? 1.15 : 1;   // v2.3: phones: slide text 15% bigger
   screens.forEach((s, i) => {
     s.canvas.width = cw; s.canvas.height = ch;
+    s.canvas._fk = i === HERO ? 1 : FK;
     s.tex.dispose(); s.tex.needsUpdate = true;
     s.mesh.scale.set(PW, PH, 1);
     if (s.depthPlane) s.depthPlane.scale.set(PW, PH, 1);
@@ -5048,8 +5063,7 @@ SCREENS.forEach((sc, i) => {
   const b = document.createElement('button'); b.type = 'button'; b.setAttribute('aria-label', sc.label); b.dataset.go = i;
   dotsEl.appendChild(b);
 });
-const MENU = [['home', HERO], ['journey', JOURNEY], ['education', EDUCATION], ['my passion', PASSION], ['work experience', EXPERIENCE], ['learning continued', LEARNING], ['articles', ARTICLES], ['notes', NOTES], ['contact', CONTACT]];
-$('#mlist').innerHTML = MENU.map(([l, i], k) => `<li><button type="button" data-go="${i}"><span>${l}</span><span>${String(k + 1).padStart(2, '0')}</span></button></li>`).join('');
+// v2.1: the show list (home … notes) removed from the menu: those screens are the scroll itself
 
 let snapT = 0, wkSnapT = 0;
 function go(i) {
@@ -5082,7 +5096,6 @@ function toggleMenu(open = !S.menuOpen) {
   if (open) {
     const now = performance.now();
     screens.forEach(s => { if (s.revealAt === Infinity) s.revealAt = now; });
-    gsap.fromTo('#mlist li', { opacity: 0, x: -8 }, { opacity: 1, x: 0, duration: .3, stagger: .05, delay: .15 });
     gsap.fromTo('#quick li', { opacity: 0 }, { opacity: 1, duration: .3, stagger: .05, delay: .35 });
   }
   kick(.35);
@@ -5367,6 +5380,7 @@ async function copyEmail(s) {
   setTimeout(() => { s.copied = false; s.dirty = true; }, 2400);
 }
 function tapGlobe() {
+  if (!GL.ready) return;
   let best = -1, bd = 60;
   GL.markerLocal.forEach((v, i) => {
     const w = v.clone(); GL.pivot.localToWorld(w); w.project(camera);
@@ -6556,23 +6570,6 @@ function postFrame(dt, now) {
 function onArrive() { }
 
 /* ==================================================================
- *  Dojang seal — 유준영 인, carved white on red
- * ================================================================== */
-function sealSVG(id) {
-  return `<svg viewBox="0 0 100 100" aria-hidden="true"><defs><filter id="${id}" x="-10%" y="-10%" width="120%" height="120%"><feTurbulence type="fractalNoise" baseFrequency=".8" numOctaves="2" seed="7" result="n"/><feDisplacementMap in="SourceGraphic" in2="n" scale="3.2" result="d"/><feTurbulence type="fractalNoise" baseFrequency="1.9" numOctaves="1" seed="2" result="s"/><feColorMatrix in="s" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  0 0 0 -2.2 1.55" result="m"/><feComposite in="d" in2="m" operator="in"/></filter></defs>
-    <g filter="url(#${id})"><rect x="5" y="5" width="90" height="90" rx="7" fill="#c3222c"/>
-    <rect x="11" y="11" width="78" height="78" rx="3" fill="none" stroke="#f4ebe4" stroke-width="2.4"/>
-    <line x1="50" y1="15" x2="50" y2="85" stroke="#f4ebe4" stroke-width="1.2" opacity=".6"/>
-    <g fill="#f4ebe4" font-family='${CJK_SERIF.replace(/"/g, '')}' font-weight="700" font-size="31" text-anchor="middle">
-    <text x="70" y="45">유</text><text x="70" y="80">준</text><text x="30" y="45">영</text><text x="30" y="80">인</text></g></g></svg>`;
-}
-function stampSeal(el, delay = 0) {
-  if (!el) return;
-  el.classList.remove('stamped'); void el.offsetWidth;
-  setTimeout(() => { el.classList.add('stamped'); if (!reduced) setTimeout(() => sfx.stamp(), 180); }, delay);
-}
-
-/* ==================================================================
  *  Hangul dot words for the DOM (overlays, header)
  * ================================================================== */
 function dotWord(text, px, font = KO_FONT, weight = 900) {
@@ -6606,7 +6603,7 @@ function buildAbout() {
   const el = $('#pgAbout');
   el.innerHTML = `
     <header class="pg-head">
-      <div class="pg-portrait"><canvas id="aPhoto" width="480" height="480" aria-label="Portrait of ${escH(CONTENT.name)} in dots"></canvas><div class="pg-seal seal" data-seal>${sealSVG('sealA')}</div></div>
+      <div class="pg-portrait"><canvas id="aPhoto" width="480" height="480" aria-label="Portrait of ${escH(CONTENT.name)} in dots"></canvas></div>
       <div class="pg-intro">
         <p class="pg-kicker">// about · <span class="ko-dots" data-ko="소개"></span></p>
         <h2 class="pg-title glow">${escH(CONTENT.name)} <span class="ko-dots" data-ko="${escH(CONTENT.nameKo)}"></span></h2>
@@ -6632,7 +6629,7 @@ function buildAbout() {
       <div class="langs">${A.languages.map(l => `<div class="lang ink"><span class="ko-dots big" data-ko="${escH(l.native)}" data-font="cjk"></span><b>${escH(l.name)}</b><small>${escH(l.level)}</small></div>`).join('')}</div>
     </section>
     <div class="lattice" aria-hidden="true"></div>
-    <footer class="pg-end"><div class="seal" data-seal>${sealSVG('sealA2')}</div><p>${escH(A.thanks)}</p><button type="button" class="pg-cta" data-page="contact">&gt; let's talk · 연락</button></footer>`;
+    <footer class="pg-end"><p>${escH(A.thanks)}</p><button type="button" class="pg-cta" data-page="contact">&gt; let's talk · 연락</button></footer>`;
   hydrateDots(el);
   portraitDots($('#aPhoto'));
 }
@@ -6670,7 +6667,6 @@ function buildContact() {
         <div class="ct-clocks" id="ctClocks"></div>
         <p class="ct-l">reply</p>
         <p class="ct-reply">${escH(C.reply)}</p>
-        <div class="seal" data-seal>${sealSVG('sealC')}</div>
       </aside>
     </div>`;
   hydrateDots(el);
@@ -6695,7 +6691,6 @@ function buildContact() {
     const text = `${body}\n\n— ${name}${org ? ', ' + org : ''}\n${em}`;
     location.href = `mailto:${CONTENT.contact.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(text)}`;
     st.textContent = '> opening your mail app_';
-    stampSeal(el.querySelector('.ct-side .seal'));
   });
   $('#ctCopy').addEventListener('click', async () => {
     try { await navigator.clipboard.writeText(CONTENT.contact.email); toast('> COPIED ' + CONTENT.contact.email.toUpperCase() + '_'); } catch (_) { toast('> ' + CONTENT.contact.email.toUpperCase()); }
@@ -6779,7 +6774,6 @@ function openPage(name) {
   crtBurst(.85, .7);
   if (name === 'about' && PG.startPortrait) PG.startPortrait();
   if (name === 'contact') { tickCtClocks(); clearInterval(ctClockT); ctClockT = setInterval(tickCtClocks, 5000); }
-  PG.querySelectorAll('.pg:not([hidden]) [data-seal]').forEach((s, k) => { if (k === 0) stampSeal(s, 700); else s.classList.add('stamped'); });
   try { history.replaceState(null, '', '#' + name); } catch (_) {}
   setTimeout(() => $('#pgClose').focus({ preventScroll: true }), 60);
 }
@@ -6825,14 +6819,14 @@ $('#sr').insertAdjacentHTML('beforeend', `<h2>About</h2><p>${escH(CONTENT.about.
  * ================================================================== */
 const bar = $('#bar'), blog = $('#blog');
 let prog = 0;
-const setProg = (p, msg) => { prog = Math.max(prog, p); bar.style.width = (prog * 100) + '%'; if (msg) blog.textContent = '> ' + msg; };
+const setProg = p => { prog = Math.max(prog, p); bar.style.width = (prog * 100) + '%'; };   // v2.2: one fixed line, '> from 0 to 1_'
 // heavy glitch on the loader: scrambled letters, tearing lines, flicker
 (function loaderGlitch() {
-  const w = $('#lword'), tear = $('#ltear'), L0 = 'LOADING', G = '#%&@$*+=<>/?!01XZ';
+  const w = $('#lword'), tear = $('#ltear'), L0 = 'LOADING WEBSITE', G = '#%&@$*+=<>/?!01XZ';
   if (!w || !w.isConnected) return;
   const r = Math.random();
   let txt = L0;
-  if (r < .45) txt = L0.split('').map(c => Math.random() < .3 ? G[Math.random() * G.length | 0] : c).join('');
+  if (r < .45) txt = L0.split('').map(c => c !== ' ' && Math.random() < .3 ? G[Math.random() * G.length | 0] : c).join('');
   w.textContent = txt; w.dataset.t = txt;
   if (Math.random() < .5) { tear.style.top = (30 + Math.random() * 40) + '%'; tear.style.height = (1 + Math.random() * 6) + 'px'; tear.style.opacity = .2 + Math.random() * .6; }
   else tear.style.opacity = 0;
@@ -6842,37 +6836,50 @@ const loadImg = src => new Promise((res, rej) => { const i = new Image(); i.onlo
 const timeout = ms => new Promise(r => setTimeout(r, ms));
 
 (async function boot() {
-  setProg(.06, 'power on_');
-  const fontP = Promise.all([document.fonts.load('800 40px Doto'), document.fonts.load('700 20px Doto'), document.fonts.load('900 40px Doto')]).catch(() => {}).then(() => setProg(.4, 'fonts ok_'));
-  const landP = Promise.race([loadLand(), timeout(7000)]).then(() => setProg(.7, 'world map ok_'));
-  photo = await loadImg(window.ME_PHOTO); setProg(.55, 'portrait ok_');
+  // v2.2: the loader only waits for what the front page needs (photo + font);
+  // the world map, the globe, the pavilion and the other slides load behind it
+  setProg(.06);
+  const fontP = Promise.all([document.fonts.load('800 40px Doto'), document.fonts.load('700 20px Doto'), document.fonts.load('900 40px Doto')]).catch(() => {}).then(() => setProg(.6));
+  const landP = Promise.race([loadLand(), timeout(7000)]);
+  photo = await loadImg(window.ME_PHOTO); setProg(.4);
   await Promise.race([fontP, timeout(3500)]);
-  await landP;
   paintBand();
-  buildBackdrop();
-  buildGlobe();
   layout();
-  screens.forEach(drawScreen);
-  setProg(1, 'ready_');
-  await timeout(500);
+  drawScreen(screens[HERO]);
+  setProg(1);
+  await timeout(150);
   $('#loader').classList.add('out');
-  await timeout(350);
+  await timeout(250);
   $('#loader').style.opacity = 0; setTimeout(() => $('#loader').remove(), 800);
   S.started = true;
-  screens[HERO].revealAt = performance.now() + 700;
+  screens[HERO].revealAt = performance.now() + 400;   // v2.3: was 700
   if (VOX.uni) gsap.fromTo(VOX.uni.uRev, { value: 0 }, { value: 1, duration: reduced ? 0 : 3.1, ease: 'power1.inOut', delay: .5 });
   gsap.to(screens[HERO].uni.uPower, {
-    value: 1, duration: reduced ? 0 : 1.1, ease: 'power2.out', delay: .25,
+    value: 1, duration: reduced ? 0 : .7, ease: 'power2.out', delay: .15,   // v2.3: was 1.1 s after .25 s
     onComplete: () => {
       S.typing = true; if (reduced) S.typed = 1e4;
       $('#top').classList.add('show'); $('#hud').classList.add('show');
-      $('#seal').innerHTML = sealSVG('sealH'); stampSeal($('#seal'), 300);
+      // v2.1: front-page seal removed
       const want = PG.pending || (/^#(about|contact)$/.test(location.hash) ? location.hash.slice(1) : null);
       if (want) setTimeout(() => openPage(want), 500);
     },
   });
   requestAnimationFrame(frame);
+  bootRest(landP);
 })();
+
+// v2.2: everything past the front page, built in small steps between frames
+async function bootRest(landP) {
+  const nextFrame = () => new Promise(r => requestAnimationFrame(() => r()));
+  try {
+    await nextFrame();
+    buildBackdrop(); layoutBackdrop();
+    await landP; await nextFrame();
+    buildGlobe(); placeGlobe(); fillVoxGlobe();
+    screens[JOURNEY].dirty = true;
+    for (const s of screens) { if (s.i === HERO || !s.dirty) continue; await nextFrame(); if (s.dirty) drawScreen(s); }
+  } catch (e) { console.warn('background build', e); }
+}
 
 /* ==================================================================
  *  Frame
@@ -6897,11 +6904,12 @@ function frame(now) {
   SH.uTime.value = t;
 
   /* ---- hero text: decode, flip card timing, hover growth, scroll hold ---- */
-  if (S.typing && HT.start === Infinity) { HT.start = now; ROLE.next = now + 1400; ROLE.t0 = -1e9; }
+  if (S.typing && HT.start === Infinity) { HT.start = now; ROLE.next = now + 900; ROLE.t0 = -1e9; }
+  if (HT.gate === 0 && now > heroDecodeEnd()) heroGate();   // v2.3
   if (Math.abs(S.cur - HERO) < 1.1) {
     const hs = screens[HERO], c = hs.cursor, inB = b => !!(c && b && c.x > b.x && c.x < b.x + b.w && c.y > b.y && c.y < b.y + b.h);
     // name: hovering morphs JUNYOUNG YU → 유준영 and holds it; leaving morphs back to English
-    if (NM.sets.length && now > hs.revealAt + 3000) {
+    if (NM.sets.length && now > hs.revealAt + 1800) {
       const over = inB(NM.box && { x: NM.box.x - 20, y: NM.box.y - 20, w: NM.box.w + 40, h: NM.box.h + 40 });
       // follows the pointer only: no delay, never changes on its own
       const want = over ? 1 : 0;
@@ -8183,7 +8191,6 @@ let closeNav = () => {};
   box.innerHTML = `<p class="mh">the files <span>· every page</span></p><ol>${PAGES_ONLY.map(r => `<li><a href="#/${r.id}" data-r="${r.id}"><span>${esc(r.label)}</span><span>${pad2(r.n)}</span></a></li>`).join('')}</ol>`;
   host.insertBefore(box, $('#quick'));
   box.addEventListener('click', e => { if (e.target.closest('a')) V9.closeMenu(); });
-  const sh = document.createElement('p'); sh.className = 'mh mshow'; sh.innerHTML = 'the show <span>· scroll through nine screens</span>'; host.insertBefore(sh, host.firstChild);
 })();
 
 /* ---------------- channel OSD ---------------- */
